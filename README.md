@@ -1,36 +1,32 @@
-# Work–Energy Skate Simulation 🛹
+# Rail Lab · Work and Energy
 
-A fun interactive game I built for my **Physics Lab final project**.
+How fast do you have to launch to clear a two-meter rail? Rail Lab is an interactive version of my physics final project. Change the incline, friction, mass and starting speed, then follow a skater's energy from launch to the end of the slide.
 
-The goal is to help visualize the **work–energy principle** in a simple and engaging way.  
-Players answer multiple-choice questions, and based on their choice, the skateboarder moves along the track.
+![Rail Lab paused mid-slide with speed, distance and energy readings](assets/rail-lab.png)
 
----
+## Run locally
 
-## 🎮 How It Works
-- The user is given a physics-based question
-- They choose an answer from multiple options
-- The character moves depending on whether the answer is correct
-- The motion represents changes in energy during the skate
+Download the repository as a ZIP, extract it and open **index.html** in a modern browser. The simulation runs offline using JavaScript and inline SVG. No build step or account is required.
 
-This project focuses more on **interaction and visualization** than strict realism.
+## Try an experiment
 
----
+1. Launch with the default settings. The rider starts with **750 J** of kinetic energy.
+2. Pause or drag the timeline. Watch the energy bar split into motion, gravitational potential energy and heat.
+3. Lower the speed from 5 to 4 m/s. The rider stops before the end of the rail.
+4. Double the mass. Can you explain why the stopping distance stays the same?
 
-## 🛠️ Built With
-- HTML
-- CSS
-- JavaScript
+Switch to **Challenge** for four questions with worked explanations. Switching back restores your experiment.
 
----
+## Model
 
-## 📚 Why I Made This
-I wanted to turn a physics concept we learned in lab into something more interactive than a traditional report.  
-This project helped me practice combining **logic, visuals, and user input** in a small game-like format.
+The skater and board slide as a single mass on a straight uphill rail. The simulation ends at the tip or at the first stop. It ignores air drag, wheel rotation and any push after launch. The drawing scales the rail to fit the screen.
 
----
+At distance $s$ along the rail, the energy balance is
 
-## 🚧 Notes
-- This is a class project and still a work in progress
-- Code and visuals can be improved over time
-- Built mainly for learning and experimentation
+$$
+\frac{1}{2}mv_0^2 = \frac{1}{2}mv^2 + mgs\sin\theta + \mu mgs\cos\theta
+$$
+
+The minimum launch speed for length $L$ is $\sqrt{2gL(\sin\theta+\mu\cos\theta)}$. With the default settings the threshold is approximately **4.56 m/s**.
+
+[physics.js](physics.js) calculates motion and energy directly from elapsed time. [script.js](script.js) draws the scene, updates the controls and runs the quiz.
